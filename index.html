@@ -2,25 +2,61 @@
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EmailTrace - Find accounts registered with your email</title>
+<meta name="description" content="EmailTrace helps you check where your email and username may appear online across 45+ websites.">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#070b14;color:#fff}
-.wrap{max-width:800px;margin:auto;padding:34px 16px}
+.wrap{max-width:820px;margin:auto;padding:34px 16px}
 .logo{font-size:42px;font-weight:900}.logo span{color:#22c55e}
-p{color:#aab4c5;line-height:1.6}.card{background:#101827;border:1px solid #22304a;border-radius:18px;padding:20px;margin-top:20px}
+p,li{color:#aab4c5;line-height:1.7}.card{background:#101827;border:1px solid #22304a;border-radius:18px;padding:20px;margin-top:20px}
 input{width:100%;padding:16px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:#fff;font-size:17px}
 button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:12px;background:#22c55e;color:#04120a;font-size:17px;font-weight:900}
-a{display:flex;justify-content:space-between;color:#fff;text-decoration:none;background:#162238;border:1px solid #263650;padding:14px;border-radius:12px;margin-top:9px}
-a small{color:#22c55e}.profile{display:flex;gap:14px;align-items:center}
+a.site{display:flex;justify-content:space-between;color:#fff;text-decoration:none;background:#162238;border:1px solid #263650;padding:14px;border-radius:12px;margin-top:9px}
+a.site small{color:#22c55e}.profile{display:flex;gap:14px;align-items:center}
 .profile img{width:72px;height:72px;border-radius:50%}.note{font-size:13px;color:#7d8aa0}
-h3{margin:22px 0 4px;color:#22c55e}
+h2{margin-top:0}h3{margin:22px 0 4px;color:#22c55e}
+footer{text-align:center;color:#7d8aa0;padding:30px 10px;font-size:14px}
 </style></head><body><div class="wrap">
 <div class="logo">Email<span>Trace</span></div>
-<p>Find accounts registered with your email. Check 35+ websites, your Gravatar profile, and where your email or username appears online.</p>
+<p>Find accounts registered with your email. Check 45+ websites, your Gravatar profile, and where your email or username appears online.</p>
 <div class="card">
 <input id="email" type="email" placeholder="Enter email address">
 <button onclick="trace()">Trace Email</button>
 <p class="note">Privacy: your email stays in your browser. We do not store it.</p>
-</div><div id="out"></div></div>
+</div><div id="out"></div>
+
+<div class="card"><h2>About EmailTrace</h2>
+<p>EmailTrace is a free tool by LuluMaxLabs that helps you discover your digital footprint. Many people forget websites they joined years ago with their email. EmailTrace helps you check popular websites in one place, so you can find old accounts, protect your privacy, and clean up your online presence.</p></div>
+
+<div class="card"><h2>How It Works</h2>
+<ul>
+<li>Enter an email address and tap Trace Email.</li>
+<li>We extract the username, for example lulegerald04 from lulegerald04@gmail.com.</li>
+<li>We create check links for 45+ websites using that username.</li>
+<li>We also search Google, Bing and DuckDuckGo for the full email address.</li>
+<li>Tap Check. If a profile opens, that username exists there. If you see 404 or Not Found, it probably does not exist.</li>
+</ul>
+<p>Important: most websites hide registered emails for privacy, so no tool can 100% confirm an email is registered on Instagram, Facebook, Netflix and similar sites. EmailTrace gives you strong clues using username and public search results.</p></div>
+
+<div class="card"><h2>Privacy Policy</h2>
+<p>Your email is processed only inside your browser. EmailTrace does not store, sell, or share your email address. When you tap a Check link, you go to that third-party website, and their own privacy policy applies.</p></div>
+
+<div class="card"><h2>Terms &amp; Conditions</h2>
+<ul>
+<li>Use EmailTrace only for your own email, or with permission from the owner.</li>
+<li>Do not use this tool for harassment, stalking, spam, or illegal activity.</li>
+<li>Results are clues, not guaranteed proof of account ownership.</li>
+<li>EmailTrace is provided free, as-is, without warranty.</li>
+<li>By using this website, you agree to these terms.</li>
+</ul></div>
+
+<div class="card"><h2>FAQ</h2>
+<p><b>Is EmailTrace free?</b><br>Yes, completely free.</p>
+<p><b>Do you store my email?</b><br>No. Everything happens in your browser.</p>
+<p><b>Why does a profile open if I never joined?</b><br>Another person may use the same username. Check the profile photo and details.</p>
+<p><b>Can you add more websites?</b><br>Yes, new websites are added in future updates.</p></div>
+
+<footer>© 2027 EmailTrace by LuluMaxLabs<br>Find your digital footprint. Protect your privacy.</footer>
+</div>
 <script>
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function trace(){
@@ -42,6 +78,7 @@ const S=[
 ['Social','Reddit','https://www.reddit.com/user/'+u],
 ['Social','Threads','https://www.threads.net/@'+u],
 ['Social','Telegram','https://t.me/'+u],
+['Social','Linktree','https://linktr.ee/'+u],
 ['Video','YouTube','https://www.youtube.com/@'+u],
 ['Video','Twitch','https://www.twitch.tv/'+u],
 ['Video','Vimeo','https://vimeo.com/'+u],
@@ -52,20 +89,28 @@ const S=[
 ['Work','GitHub Email Search','https://github.com/search?q='+q+'&type=users'],
 ['Work','GitLab','https://gitlab.com/'+u],
 ['Work','Medium','https://medium.com/@'+u],
+['Work','Behance','https://www.behance.net/'+u],
+['Work','Dribbble','https://dribbble.com/'+u],
+['Work','CodePen','https://codepen.io/'+u],
 ['Work','Quora Search','https://www.quora.com/search?q='+u],
-['Work','Stack Overflow Search','https://stackoverflow.com/search?q='+u],
+['Games','Steam','https://steamcommunity.com/id/'+u],
+['Games','Chess.com','https://www.chess.com/member/'+u],
+['Games','Duolingo','https://www.duolingo.com/profile/'+u],
 ['Other','Gravatar Profile','https://gravatar.com/'+hash],
 ['Other','WordPress','https://'+u+'.wordpress.com'],
 ['Other','Blogger','https://'+u+'.blogspot.com'],
 ['Other','Tumblr','https://'+u+'.tumblr.com'],
 ['Other','Patreon','https://www.patreon.com/'+u],
+['Other','Ko-fi','https://ko-fi.com/'+u],
 ['Other','Fiverr','https://www.fiverr.com/'+u],
-['Other','Upwork Search','https://www.google.com/search?q=site:upwork.com+'+q],
+['Other','Etsy Shop','https://www.etsy.com/shop/'+u],
+['Other','About.me','https://about.me/'+u],
 ['Other','Domain Website','https://'+domain]
 ];
 let html='<div class="card"><div class="profile"><img src="https://gravatar.com/avatar/'+hash+'?s=160&d=identicon"><div><b>'+email+'</b><p>Username: '+user+'<br>Domain: '+domain+'<br>Websites checked: '+S.length+'</p></div></div></div><div class="card"><h2>Check Results</h2><p>Open a result. If profile opens, account likely exists. If 404 / not found, username probably not taken there.</p>';
 let cat='';
-S.forEach(x=>{if(x[0]!=cat){cat=x[0];html+='<h3>'+cat+'</h3>'}html+='<a target="_blank" href="'+x[2]+'"><b>'+x[1]+'</b><small>Check ↗</small></a>'});
+S.forEach(x=>{if(x[0]!=cat){cat=x[0];html+='<h3>'+cat+'</h3>'}html+='<a class="site" target="_blank" href="'+x[2]+'"><b>'+x[1]+'</b><small>Check ↗</small></a>'});
 out.innerHTML=html+'</div>';
+window.scrollTo({top:0,behavior:'smooth'});
 }
 </script></body></html>
