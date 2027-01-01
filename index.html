@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EmailTrace - Find accounts registered with your email</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#070b14;color:#fff}
+.wrap{max-width:760px;margin:auto;padding:36px 18px}
+.logo{font-size:42px;font-weight:900}.logo span{color:#22c55e}
+p{color:#aab4c5;line-height:1.6}
+.card{background:#101827;border:1px solid #22304a;border-radius:18px;padding:20px;margin-top:22px}
+input{width:100%;padding:16px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:#fff;font-size:17px}
+button{width:100%;padding:16px;margin-top:12px;border:0;border-radius:12px;background:#22c55e;color:#04120a;font-size:17px;font-weight:900}
+a{display:block;color:#fff;text-decoration:none;background:#162238;border:1px solid #263650;padding:15px;border-radius:12px;margin-top:10px}
+a small{display:block;color:#94a3b8;margin-top:4px}
+.profile{display:flex;gap:14px;align-items:center}
+.profile img{width:72px;height:72px;border-radius:50%;background:#1e293b}
+.note{font-size:13px;color:#7d8aa0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="logo">Email<span>Trace</span></div>
+<p>Find accounts registered with your email. Check your public footprint, Gravatar profile, and search where your email or username appears online.</p>
+
+<div class="card">
+<input id="email" type="email" placeholder="Enter email address">
+<button onclick="trace()">Trace Email</button>
+<p class="note">Privacy: your email stays in your browser. We do not store it.</p>
+</div>
+
+<div id="out"></div>
+</div>
+
+<script>
+async function sha256(t){
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function trace(){
+ const email=document.getElementById('email').value.trim().toLowerCase();
+ const out=document.getElementById('out');
+ if(!email.includes('@')){out.innerHTML='<div class="card">Please enter a valid email.</div>';return;}
+ const user=email.split('@')[0];
+ const domain=email.split('@')[1];
+ const hash=await sha256(email);
+ const q=encodeURIComponent('"'+email+'"');
+ const u=encodeURIComponent(user);
+ const links=[
+  ['Google Search Email','Search exact email on Google','https://www.google.com/search?q='+q],
+  ['Bing Search Email','Search exact email on Bing','https://www.bing.com/search?q='+q],
+  ['GitHub Search','Search email / username on GitHub','https://github.com/search?q='+q+'&type=users'],
+  ['Gravatar Profile','Public profile linked to this email','https://gravatar.com/'+hash],
+  ['Instagram Username','Check username: '+user,'https://www.instagram.com/'+u+'/'],
+  ['X / Twitter Username','Check username: '+user,'https://x.com/'+u],
+  ['TikTok Username','Check username: '+user,'https://www.tiktok.com/@'+u],
+  ['YouTube Username','Check handle: @'+user,'https://www.youtube.com/@'+u],
+  ['Domain Website','Open email domain: '+domain,'https://'+domain]
+ ];
+ out.innerHTML='<div class="card"><div class="profile"><img src="https://gravatar.com/avatar/'+hash+'?s=160&d=identicon"><div><b>'+email+'</b><p>Username: '+user+'<br>Domain: '+domain+'</p></div></div></div>'+
+ '<div class="card"><h2>Check Results</h2><p>Open each result to see if an account or public mention exists.</p>'+
+ links.map(x=>'<a target="_blank" href="'+x[2]+'"><b>'+x[0]+' ↗</b><small>'+x[1]+'</small></a>').join('')+'</div>';
+}
+</script>
+</body>
+</html>
